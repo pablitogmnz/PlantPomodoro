@@ -1,5 +1,5 @@
 
-const POMODORO_DURATION = 25 * 60; 
+const POMODORO_DURATION = 25 * 1; 
 const SHORT_BREAK_DURATION = 5 * 60; 
 const LONG_BREAK_DURATION = 15 * 60; 
 
@@ -15,6 +15,7 @@ const modeLabel = document.getElementById('ModeLabel');
 const btnStartPomodoro = document.getElementById('btnStartPomodoro');
 const btnPause = document.getElementById('btnPause');
 const btnReset = document.getElementById('btnReset');
+const btnResetAll = document.getElementById('btnResetAll');
 
 const homePage = document.getElementById('homePage');
 const pomodoroPage = document.getElementById('pomodoroPage');
@@ -94,6 +95,13 @@ function switchMode() {
 btnStartPomodoro.addEventListener('click', () => {startTimer();});
 btnPause.addEventListener('click', () => {pauseTimer();});
 btnReset.addEventListener('click', () => {resetTimer();});
+btnResetAll.addEventListener('click', () => {
+    pauseTimer();
+    currentMode = 'pomodoro';
+    pomodoroCount = 0;
+    resetTimer();
+});
+
 
 btnStartHome.addEventListener('click', () => {
     // 1. Transition visuelle

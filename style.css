@@ -170,6 +170,12 @@ body {
     pointer-events: none; /* Ne pas bloquer les clics si des éléments de plante sont superposés */
 }
 
+#btnResetAll {
+  background-color: crimson;
+  color: white;
+  border: none;
+}
+
 /* Styles pour les parties de la plante (placeholders) */
 .plant-part {
     position: absolute;
