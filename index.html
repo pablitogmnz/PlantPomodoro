@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- HomePage -->
+        <div id="homePage" class="page active">
+            <h1 class="homepage-title">Mode Pomodoro</h1>
+            <p class="homepage-subtitle">25 minutes de concentration 🌱</p>
+            <button id="btnStartHome" class="btn primary-btn">Démarrer</button>
+        </div>
+
+        <!-- PomodoroPage -->
+        <div id="pomodoroPage" class="page">
+            <div class="pomodoro-header">
+                <span id="ModeLabel" class="mode-label">Travail</span>
+                <div id="TimerDisplay" class="timer-display">25:00</div>
+            </div>
+
+            <div class="plant-section">
+                <div id="PlantCanvas" class="plant-canvas">
+                    <div id="pot" class="plant-part pot"></div>
+                    <div id="stem" class="plant-part stem"></div>
+                    <div id="leaf1" class="plant-part leaf leaf1"></div>
+                    <div id="leaf2" class="plant-part leaf leaf2"></div>
+                    <div id="leaf3" class="plant-part leaf leaf3"></div>
+                    <div id="leaf4" class="plant-part leaf leaf4"></div>
+                    <span class="plant-placeholder-text">PLANTE - Animation ici</span>
+                </div>
+                <div id="Sprinkler" class="sprinkler invisible"></div>
+            </div>
+
+            <div class="pomodoro-controls">
+                <button id="btnStartPomodoro" class="btn control-btn">Start</button>
+                <button id="btnPause" class="btn control-btn">Pause</button>
+                <button id="btnReset" class="btn control-btn">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('btnStartHome').addEventListener('click', () => {
+            document.getElementById('homePage').classList.remove('active');
+            document.getElementById('pomodoroPage').classList.add('active');
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

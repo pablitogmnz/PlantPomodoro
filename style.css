@@ -1,0 +1,261 @@
+:root {
+    --color-homepage-bg: #F5F5F5;
+    --color-pomodoro-bg: #FFFFFF; /* Ou #FAFAFA pour une légère différence */
+    --color-primary-text: #333;
+    --color-secondary-text: #666;
+    --color-btn-primary: #4CAF50; /* Vert pour le bouton démarrer */
+    --color-btn-primary-hover: #45a049;
+    --color-btn-control: #007bff; /* Bleu pour les contrôles */
+    --color-btn-control-hover: #0056b3;
+    --color-plant-placeholder-border: #ccc;
+    --color-plant-part: #8BC34A; /* Vert clair pour la plante */
+    --color-pot: #A1887F; /* Marron pour le pot */
+    --color-sprinkler: #2196F3; /* Bleu pour l'arroseur */
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--color-homepage-bg); /* Par défaut, pour la transition */
+    color: var(--color-primary-text);
+    overflow: hidden; /* Pour gérer les transitions */
+}
+
+#app {
+    width: 100%;
+    max-width: 400px; /* Taille maximale pour un look mobile/app */
+    height: 100vh;
+    max-height: 800px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: transparent; /* Les pages gèrent leur propre fond */
+}
+
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+    transform: translateX(100%);
+    opacity: 0;
+}
+
+.page.active {
+    transform: translateX(0);
+    opacity: 1;
+    z-index: 1;
+}
+
+/* HomePage */
+#homePage {
+    background-color: var(--color-homepage-bg);
+    text-align: center;
+    transform: translateX(0); /* HomePage est la page initiale, donc pas de translate */
+    opacity: 1;
+}
+
+#homePage.active {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+#pomodoroPage.active {
+    background-color: var(--color-pomodoro-bg);
+}
+
+
+.homepage-title {
+    font-size: 2.5em;
+    margin-bottom: 0.2em;
+    color: var(--color-primary-text);
+}
+
+.homepage-subtitle {
+    font-size: 1.2em;
+    margin-top: 0;
+    margin-bottom: 30px;
+    color: var(--color-secondary-text);
+}
+
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    color: white;
+}
+
+.primary-btn {
+    background-color: var(--color-btn-primary);
+    min-width: 200px; /* Rendre le bouton plus gros */
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background-color: var(--color-btn-primary-hover);
+}
+
+/* PomodoroPage */
+#pomodoroPage {
+    background-color: var(--color-pomodoro-bg);
+    justify-content: space-between; /* Pour espacer les éléments haut, milieu, bas */
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.pomodoro-header {
+    text-align: center;
+    width: 100%;
+}
+
+.mode-label {
+    font-size: 1em;
+    color: var(--color-secondary-text);
+    margin-bottom: 5px;
+    display: block;
+}
+
+.timer-display {
+    font-size: 4em;
+    font-weight: bold;
+    color: var(--color-primary-text);
+    margin-bottom: 30px;
+}
+
+.plant-section {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1; /* Permet à cette section de prendre l'espace disponible */
+    margin: 20px 0;
+}
+
+.plant-canvas {
+    width: 250px; /* Taille du rectangle placeholder */
+    height: 250px;
+    border: 2px dashed var(--color-plant-placeholder-border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden; /* Pour contenir les parties de la plante */
+}
+
+.plant-placeholder-text {
+    position: absolute;
+    color: var(--color-secondary-text);
+    font-style: italic;
+    font-size: 0.9em;
+    text-align: center;
+    pointer-events: none; /* Ne pas bloquer les clics si des éléments de plante sont superposés */
+}
+
+/* Styles pour les parties de la plante (placeholders) */
+.plant-part {
+    position: absolute;
+    background-color: var(--color-plant-part);
+    border-radius: 50%;
+}
+
+.pot {
+    width: 80px;
+    height: 60px;
+    background-color: var(--color-pot);
+    border-radius: 0 0 20px 20px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.stem {
+    width: 10px;
+    height: 80px;
+    background-color: var(--color-plant-part);
+    border-radius: 5px;
+    bottom: 60px; /* Au-dessus du pot */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.leaf {
+    width: 40px;
+    height: 20px;
+    background-color: var(--color-plant-part);
+    border-radius: 0 50% 50% 50%; /* Forme de feuille simple */
+    transform-origin: 0% 50%;
+    z-index: 1;
+}
+
+.leaf1 { top: 70px; left: calc(50% - 40px); transform: rotate(-30deg); }
+.leaf2 { top: 70px; left: 50%; transform: rotate(30deg); }
+.leaf3 { top: 120px; left: calc(50% - 50px); transform: rotate(-60deg); }
+.leaf4 { top: 120px; left: 50%; transform: rotate(60deg); }
+
+/* Arroseur */
+.sprinkler {
+    position: absolute;
+    right: 20px; /* Position à droite de la plante */
+    bottom: 20%; /* Ajuster la hauteur */
+    width: 50px;
+    height: 50px;
+    background-color: var(--color-sprinkler);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8em;
+    color: white;
+    /* Placeholder visuel pour l'arroseur */
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.5);
+    transition: opacity 0.3s ease;
+}
+
+.sprinkler::after {
+    content: '💧'; /* Icône de goutte d'eau */
+    font-size: 1.5em;
+}
+
+.sprinkler.invisible {
+    opacity: 0;
+    pointer-events: none; /* Ne pas interagir quand invisible */
+}
+
+.pomodoro-controls {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    width: 100%;
+    justify-content: center;
+}
+
+.control-btn {
+    background-color: var(--color-btn-control);
+    padding: 10px 20px;
+    font-size: 1em;
+}
+
+.control-btn:hover {
+    background-color: var(--color-btn-control-hover);
+}
